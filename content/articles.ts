@@ -19,6 +19,32 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "when-ai-summarizes-what-we-read",
+    title: "When did “I read it” start meaning “AI summarized it for me”?",
+    description:
+      "A missing condition in a meeting summary and a broken retry in a pull request show how summaries can shape the decisions we make.",
+    published: "2026-12-05",
+    body: `Imagine a meeting ends with this note: *“We agreed to launch on Friday, provided support can cover the weekend.”*
+
+The AI summary says: *“The team agreed to launch on Friday.”*
+
+Would you put the launch on the calendar? I probably would if I’d only seen the summary. Friday is there. The team’s agreement is there. The part that disappeared is the part that tells me to make a phone call first.
+
+I think about this when reviewing code. Say I ask a coding agent to stop a form from submitting twice. It changes a few lines and gives me a tidy pull request description: *“Disables the submit button while the request is in progress. Tests pass.”* I skim the diff. The button gets disabled. There’s a test for double-clicking. I’m ready to approve.
+
+Then someone asks, *“What happens if the first request fails?”*
+
+I go back and look. The button gets re-enabled after a successful response. On failure, it stays disabled. The user sees “Please try again” next to a button they can’t click.
+
+What bothers me about this example is that the pull request description can be accurate and the test can pass. I can even read every changed line. But if I let the description set the question for my review, I’ll check whether a second click is blocked. It might never occur to me to check whether the user gets another chance.
+
+That changes what clicking *Approve* means to me. The agent can explain what it changed. My job as the developer approving it is to decide whether the resulting behavior is one I’m willing to ship. For a change this small, that might take one question of my own before I read the agent’s explanation: *“If I were the person filling out this form, what would I expect to happen when my connection drops?”*
+
+I’d happily use AI to find the relevant lines, trace the error path, or help write the missing test. That’s where I find it most useful in a review. I bring a question the author didn’t ask, and the tool helps me answer it.
+
+I don’t need every summary to include every detail. I do want to know when I’m relying on one to make a decision. For the Friday launch, I’d check who’s covering the weekend. For the pull request, I’d try submitting the form once with the network disconnected. Those are small checks. They’re also what let me say *“I reviewed it”* and know what I mean.`,
+  },
+  {
     slug: "jalali-dates-in-form-js",
     title: "What it took to add Jalali dates to form-js",
     description:

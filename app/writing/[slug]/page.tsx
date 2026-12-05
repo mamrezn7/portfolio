@@ -35,14 +35,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-/** Inline marks: `code`, **bold** and [text](url). Nothing nests. */
+/** Inline marks: `code`, **bold**, *emphasis* and [text](url). Nothing nests. */
 function Inline({ text }: { text: string }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/);
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|\[[^\]]+\]\([^)\s]+\))/);
   return (
     <>
       {parts.map((p, i) => {
         if (p.startsWith("`") && p.endsWith("`") && p.length > 1) return <code key={i}>{p.slice(1, -1)}</code>;
         if (p.startsWith("**") && p.endsWith("**") && p.length > 4) return <strong key={i}>{p.slice(2, -2)}</strong>;
+        if (/^\*[^*\n]+\*$/.test(p)) return <em key={i}>{p.slice(1, -1)}</em>;
         const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(p);
         if (link) {
           const external = /^https?:/.test(link[2]);
